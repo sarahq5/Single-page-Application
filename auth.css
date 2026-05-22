@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════
+   auth.css — Login & Register pages
+   Aesthetic: clean academic, deep navy + amber
+═══════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --navy:       #0f1f3d;
+    --navy-light: #162848;
+    --amber:      #e8a838;
+    --amber-dark: #c98f22;
+    --white:      #ffffff;
+    --surface:    #f6f7fb;
+    --border:     #dde1ea;
+    --ink:        #1e2532;
+    --muted:      #6b7280;
+    --success:    #2e7d5a;
+    --success-bg: #edf7f2;
+    --error:      #b04040;
+    --error-bg:   #fdf0f0;
+    --radius:     10px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(232,168,56,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* ── Brand ── */
+.auth-brand {
+    text-align: center;
+    color: var(--white);
+}
+
+.auth-brand__icon {
+    width: 56px;
+    height: 56px;
+    background: var(--amber);
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+}
+
+.auth-brand h1 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--white);
+}
+
+.auth-brand p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+/* ── Card ── */
+.auth-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.25rem 2rem;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.auth-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.auth-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+/* ── Notification ── */
+.notif {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notif--success { background: var(--success-bg); color: var(--success); border-left: 3px solid var(--success); }
+.notif--error   { background: var(--error-bg);   color: var(--error);   border-left: 3px solid var(--error);   }
+
+/* ── Form ── */
+.auth-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+}
+
+.field input,
+.field select {
+    height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(232,168,56,0.15);
+}
+
+/* ── Button ── */
+.btn-auth {
+    height: 48px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-auth:hover  { background: var(--navy-light); transform: translateY(-1px); }
+.btn-auth:active { transform: scale(0.98); }
+
+/* ── Switch link ── */
+.auth-switch {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 1.25rem;
+}
+
+.auth-switch a {
+    color: var(--amber-dark);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.auth-switch a:hover { text-decoration: underline; }
